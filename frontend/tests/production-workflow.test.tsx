@@ -450,3 +450,11 @@ it("pagination does not offer a missing previous or next page", () => {
   rerender(<OperationPagination page={1} next={false} busy={false} onChange={onChange} />);
   expect(screen.getByRole("button", { name: "صفحهٔ بعد" })).toBeDisabled();
 });
+
+it("does not offer cancelled production in the filter", async () => {
+  mount();
+  await screen.findByTestId("job-j1");
+  const filter = screen.getByTestId("production-filter");
+  expect(within(filter).queryByRole("option", { name: "لغو‌شده" })).not.toBeInTheDocument();
+  expect(within(filter).getByRole("option", { name: "تمام‌شده" })).toBeInTheDocument();
+});

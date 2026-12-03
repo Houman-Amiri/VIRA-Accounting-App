@@ -5,6 +5,13 @@ SemVer `MAJOR.MINOR.PATCH`; every released version has an immutable annotated
 git tag `vX.Y.Z`. Releases are published on GitHub Releases with the Inno Setup
 installer, delta packages, `latest.json`, `SHA256SUMS` and Persian notes.
 
+## [منتشرنشده]
+
+### انبار و تولید
+- با ارسال سفارش، محصولات تولیدشدهٔ آن همان زمان از موجودی کسر می‌شوند؛ تحویل بعدی موجودی را دوباره کم نمی‌کند.
+- تولید لغوشده، تولید مستقل تمام‌شده و تولید تمام‌شدهٔ سفارش ارسال‌شده از صفحه و پایگاه داده پاک می‌شوند؛ گردش‌های انبار و سفارش‌ها باقی می‌مانند. کارهای قدیمی مشابه نیز هنگام ارتقا پاک‌سازی می‌شوند؛ آخرین فرمول ساخت و هزینهٔ تولید هر محصول برای استفادهٔ بعدی حفظ می‌شود.
+- موجودی سفارش‌های قدیمی ارسال‌شده هنگام ارتقا تغییر نمی‌کند؛ در ثبت تحویل بعدی مطابق رفتار قبلی کسر می‌شود.
+
 ## [1.0.33] — 2026-10-14
 
 منتشر شد: [نسخهٔ ۱.۰.۳۳](https://github.com/Houman-Amiri/VIRA-Accounting-App/releases/tag/v1.0.33)؛ [اجرای موفق انتشار](https://github.com/Houman-Amiri/VIRA-Accounting-App/actions/runs/45625932662). فایل به‌روزرسانی با تأیید مالک فقط برای همین نسخه بدون امضای دیجیتال است.

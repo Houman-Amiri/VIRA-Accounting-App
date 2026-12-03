@@ -135,6 +135,8 @@ order total, profit and sales revenue use the same discounted amount.
 
 - Created from order lines (or standalone for stock): product, quantity planned, variant, status (`PLANNED` برنامه‌ریزی‌شده → `IN_PROGRESS` در حال تولید → `COMPLETED` تکمیل‌شده / `CANCELLED` لغو‌شده), start/completion timestamps.
 - **Consumption**: planned consumption = BOM × quantity; actual consumption recorded per material (`production_consumptions`) and posted to inventory as `PRODUCTION_OUT`; finished quantity posts `PRODUCTION_IN` for the product (now a warehouse MODEL item).
+- با پایان تولید، محصول به موجودی افزوده می‌شود؛ هنگام ارسال سفارش، تعداد مربوط به هر ردیف ابتدا از کالای مقصد تولید و سپس برای مقدار باقی‌مانده از کالای همان ردیف، حداکثر به اندازهٔ موجودی، یک‌بار کسر و در گردش انبار ثبت می‌شود. تحویل پس از ارسال دوباره کسر نمی‌کند. سفارش‌های ارسال‌شدهٔ قدیمی هنگام ارتقا موجودی را خودکار تغییر نمی‌دهند و در صورت ثبت تحویل مانند قبل کسر می‌شوند؛ سفارش‌های تحویل‌شدهٔ قدیمی دوباره کسر نمی‌شوند.
+- کارهای تولید لغوشده، تولید تمام‌شدهٔ بدون سفارش و تولید تمام‌شدهٔ سفارش ارسال‌شده یا تحویل‌شده به‌طور دائمی از پایگاه داده و صفحهٔ تولید حذف می‌شوند؛ ارتقا همین پاک‌سازی را برای کارهای قدیمی انجام می‌دهد. سفارش‌ها و گردش‌های انبار حفظ و شمارهٔ کار تولید مجدداً استفاده نمی‌شود؛ فقط آخرین فرمول فیلامنت و بهای تولید هر محصول به‌صورت مستقل برای برنامه‌ریزی آینده حفظ می‌شود. کار تمام‌شدهٔ سفارش لغوشده تا بازیابی و ارسال سفارش حفظ می‌شود.
 - If materials are insufficient, the production order is blocked and the shortage alarms fire — production is explicitly **based on order details and warehouse inventory**.
 - Variance (actual vs planned consumption) is shown on the production order and feeds cost analysis.
 

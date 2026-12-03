@@ -20,7 +20,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import Any, cast
 
-from sqlalchemy import func, or_, select, update
+from sqlalchemy import func, or_, select, text, update
 from sqlalchemy.orm import Session, selectinload
 
 from ..ids import today_iso, utc_now_iso, uuid7
@@ -35,6 +35,7 @@ from ..models import (
     StockMovement,
     Supplier,
 )
+from ..models.operations import ProductionRecipe, ProductionRecipeFilament
 from ..money import MAX_ABS_AMOUNT, plain_number
 from ..schemas.catalog import CatalogDeletion
 from ..schemas.operations import (
@@ -433,8 +434,11 @@ class OperationsService:
         return int(current) + 1
 
     def next_job_number(self) -> int:
-        current = self.session.scalar(select(func.max(ProductionJob.job_number))) or 0
-        return int(current) + 1
+        number = self.session.execute(text(
+            "UPDATE production_job_sequence SET last_number=last_number+1 "
+            "WHERE id=1 RETURNING last_number"
+        )).scalar_one()
+        return int(number)
 
     # «سفارش‌های فعال» vs «تاریخچهٔ سفارشات» — one vocabulary, two pages.
     ACTIVE_ORDER_STATUSES = ("NEW", "CONFIRMED", "IN_PRODUCTION", "READY")
@@ -572,50 +576,38 @@ class OperationsService:
         return created
 
     def _recipe_for(self, product_item_id: str | None) -> list[tuple[str, Decimal, Decimal]] | None:
-        """Spools per produced model, taken from the newest finished job.
-
-        Returns ``None`` when this product has never been produced here: the
-        amount of filament is simply unknown, so callers warn instead of
-        inventing a number or blocking a legitimate order.
-        """
-        if not product_item_id:
+        """Latest reusable recipe; survives pruning of completed production jobs."""
+        recipe = self.session.get(ProductionRecipe, product_item_id) if product_item_id else None
+        if recipe is None:
             return None
-        job = self.session.scalar(
-            select(ProductionJob)
-            .options(selectinload(ProductionJob.filaments))
-            .where(
-                ProductionJob.product_item_id == product_item_id,
-                ProductionJob.status == "DONE",
-            )
-            .order_by(ProductionJob.finished_at.desc(), ProductionJob.created_at.desc())
-        )
-        if job is None:
-            return None
-        rows = [
-            (row.filament_item_id, Decimal(row.grams_per_unit), Decimal(row.unit_cost))
-            for row in job.filaments
-            if row.filament_item_id and Decimal(row.grams_per_unit) > 0
-        ]
-        if rows:
-            return rows
-        if job.filament_item_id and Decimal(job.filament_grams) > 0:
-            item = self.session.get(InventoryItem, job.filament_item_id)
-            price = Decimal(item.unit_price) if item is not None else Decimal(0)
-            return [(job.filament_item_id, Decimal(job.filament_grams), price)]
-        return None
+        rows = [(row.filament_item_id, Decimal(row.grams_per_unit), Decimal(row.unit_cost))
+                for row in recipe.filaments if row.filament_item_id and Decimal(row.grams_per_unit) > 0]
+        return rows or None
 
     def _last_job_cost(self, product_item_id: str | None) -> Decimal:
-        if not product_item_id:
-            return Decimal(0)
-        cost = self.session.scalar(
-            select(ProductionJob.unit_cost)
-            .where(
-                ProductionJob.product_item_id == product_item_id,
-                ProductionJob.status == "DONE",
-            )
-            .order_by(ProductionJob.finished_at.desc(), ProductionJob.created_at.desc())
-        )
-        return Decimal(cost) if cost is not None else Decimal(0)
+        recipe = self.session.get(ProductionRecipe, product_item_id) if product_item_id else None
+        return Decimal(recipe.unit_cost) if recipe else Decimal(0)
+
+    def _save_recipe(self, job: ProductionJob, product: InventoryItem) -> None:
+        recipe = self.session.get(ProductionRecipe, product.id)
+        if recipe is None:
+            recipe = ProductionRecipe(product_id=product.id, unit_cost=job.unit_cost)
+            self.session.add(recipe)
+        else:
+            recipe.unit_cost = job.unit_cost
+            recipe.filaments.clear()
+            self.session.flush()
+        components = [(row.filament_item_id, Decimal(row.grams_per_unit), Decimal(row.unit_cost))
+                      for row in job.filaments if row.filament_item_id and Decimal(row.grams_per_unit) > 0]
+        if not components and job.filament_item_id and Decimal(job.filament_grams) > 0:
+            item = self.session.get(InventoryItem, job.filament_item_id)
+            components = [(job.filament_item_id, Decimal(job.filament_grams),
+                           Decimal(item.unit_price) if item is not None else Decimal(0))]
+        for position, (filament_id, grams, price) in enumerate(components):
+            recipe.filaments.append(ProductionRecipeFilament(
+                id=uuid7(), position=position, filament_item_id=filament_id,
+                grams_per_unit=grams, unit_cost=price,
+            ))
 
     def _require_filament_available(
         self,
@@ -882,6 +874,8 @@ class OperationsService:
         self.session.flush()
         self._apply_items(order, data.items)
         order_amounts(order)
+        if order.status in {"SHIPPED", "DELIVERED"}:
+            self._dispatch_order(order, [])
         return order
 
     def update_order(self, order_id: str, data: OrderUpdate) -> Order:
@@ -921,8 +915,8 @@ class OperationsService:
         order.version_id += 1
         order.updated_at = utc_now_iso()
         self.session.flush()
-        if order.status == "DELIVERED" and previous_status != "DELIVERED":
-            self._deliver_stock(order)
+        if order.status in {"SHIPPED", "DELIVERED"}:
+            self._dispatch_order(order, jobs)
         return order
 
     def restore_cancelled_order(self, order_id: str, version_id: int, actor_id: str) -> Order:
@@ -995,40 +989,50 @@ class OperationsService:
         self.session.delete(order)
         self.session.flush()
 
-    def _deliver_stock(self, order: Order) -> None:
-        """Delivered order → its items leave the warehouse (item 11).
+    def _dispatch_order(self, order: Order, jobs: list[ProductionJob]) -> None:
+        """Deduct once and prune completed jobs in the same transaction.
 
-        Quantities are matched to the order line's warehouse item, or to a
-        product of the same name when the line was written by hand. When the
-        shelf holds less than the order, only what exists is deducted: the
-        delivery itself must never be blocked by a stock-count gap.
+        Legacy SHIPPED rows have stock_deducted=0 and retain the old deduction
+        on delivery; migration never rewrites historical inventory. Stock
+        movements survive job cleanup for the inventory audit trail.
         """
+        if not order.stock_deducted:
+            self._deliver_stock(order, jobs)
+            order.stock_deducted = 1
+        for job in jobs:
+            if job.status in {"DONE", "CANCELLED"}:
+                self.session.delete(job)
+        self.session.flush()
+
+    def _deliver_stock(self, order: Order, jobs: list[ProductionJob]) -> None:
+        """Remove produced destinations first, then any unmatched line quantity.
+
+        Short stock preserves the previous non-blocking policy: only available
+        active stock is deducted. Each movement stays linked to the order.
+        """
+        def deduct(item: InventoryItem | None, needed: Decimal) -> None:
+            if item is None or not item.is_active or needed <= 0:
+                return
+            quantity = min(needed, Decimal(item.quantity))
+            if quantity <= 0:
+                return
+            self.move_stock(item.id, StockMovementCreate(
+                kind="OUT", quantity=quantity, reason="sale", reference_id=order.id,
+                note=(f"ارسال سفارش #{order.order_number}" +
+                      (f" — کمبود {plain_number(needed - quantity)} عدد در انبار"
+                       if quantity < needed else "")),
+            ))
+
         for line in order.items:
-            item = self._stock_item_for_line(line)
-            if item is None or not item.is_active:
-                continue
-            needed = Decimal(line.quantity)
-            available = Decimal(item.quantity)
-            deduct = min(needed, available)
-            if deduct <= 0:
-                continue
-            self.move_stock(
-                item.id,
-                StockMovementCreate(
-                    kind="OUT",
-                    quantity=deduct,
-                    reason="sale",
-                    reference_id=order.id,
-                    note=(
-                        f"تحویل سفارش #{order.order_number}"
-                        + (
-                            f" — کمبود {plain_number(needed - deduct)} عدد در انبار"
-                            if deduct < needed
-                            else ""
-                        )
-                    ),
-                ),
-            )
+            remaining = Decimal(line.quantity)
+            for job in jobs:
+                if job.status != "DONE" or job.order_item_id != line.id or remaining <= 0:
+                    continue
+                allocated = min(remaining, Decimal(job.quantity))
+                item = self.session.get(InventoryItem, job.product_item_id) if job.product_item_id else None
+                deduct(item or self._stock_item_for_line(line), allocated)
+                remaining -= allocated
+            deduct(self._stock_item_for_line(line), remaining)
 
     def plan_order_production(self, order_id: str) -> dict[str, Any]:
         """«افزودن به خط تولید» — plan jobs for every un-built order line.
@@ -1148,13 +1152,12 @@ class OperationsService:
         if status not in allowed:
             raise DomainError(f"unknown order status {status}")
         order = self.get_order(order_id)
-        previous_status = order.status
         order.status = status
         order.version_id += 1
         order.updated_at = utc_now_iso()
         self.session.flush()
-        if status == "DELIVERED" and previous_status != "DELIVERED":
-            self._deliver_stock(order)
+        if status in {"SHIPPED", "DELIVERED"}:
+            self._dispatch_order(order, self.order_linked_jobs(order.id))
         return order
 
     # -------------------------------------------------------- sales reports ---
@@ -1455,6 +1458,7 @@ class OperationsService:
                     unit_cost=Decimal(job.unit_cost) if job.unit_cost else None,
                 ),
             )
+        self._save_recipe(job, product_item)
         now = utc_now_iso()
         job.status = "DONE"
         job.finished_at = now

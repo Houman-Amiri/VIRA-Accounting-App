@@ -482,11 +482,13 @@ export function ProductionPage(): React.JSX.Element {
               }}
             >
               <option value="">همه</option>
-              {Object.entries(STATUS_LABEL).map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
+              {Object.entries(STATUS_LABEL)
+                .filter(([value]) => value !== "CANCELLED")
+                .map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
             </select>
           </CardHeader>
           <CardContent>

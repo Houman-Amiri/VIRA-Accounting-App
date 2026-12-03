@@ -281,8 +281,8 @@ export async function auditOperations(page: Page): Promise<void> {
     expect(removed.status(), await removed.text()).toBe(204);
   }
 
-  // Item 11: delivering the order takes its produced models out of stock and
-  // moves it to «تاریخچهٔ سفارشات» (item 7).
+  // Shipment deducts produced models immediately and deletes completed jobs;
+  // delivery must not deduct them a second time.
   const csrfToken = decodeURIComponent(
     (await page.context().cookies()).find((c) => c.name === "noa_csrf")!.value,
   );
@@ -293,6 +293,11 @@ export async function auditOperations(page: Page): Promise<void> {
       data: { version_id: current.version_id, status },
     });
     expect(transition.status(), await transition.text()).toBe(200);
+    const currentStock: Item[] = (await get("warehouse/summary")).items;
+    expect(new Decimal(currentStock.find((i) => i.id === first.id)!.quantity).eq(0)).toBe(true);
+    expect(new Decimal(currentStock.find((i) => i.id === second.id)!.quantity).eq(0)).toBe(true);
+    expect((await page.request.get(`/api/v1/production/jobs/${a.id}`)).status()).toBe(404);
+    expect((await page.request.get(`/api/v1/production/jobs/${b.id}`)).status()).toBe(404);
   }
   items = (await get("warehouse/summary")).items;
   expect(new Decimal(items.find((i) => i.id === first.id)!.quantity).eq(0)).toBe(true);

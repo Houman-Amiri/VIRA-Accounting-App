@@ -783,7 +783,12 @@ def finish_job(
 ) -> ProductionJobRead:
     """Consume filament from stock and add the produced models to stock."""
     service = OperationsService(session)
-    return _job_read(session, service.finish_job(job_id))
+    job = service.finish_job(job_id)
+    result = _job_read(session, job)
+    if job.order_id is None:
+        session.delete(job)
+        session.flush()
+    return result
 
 
 @production.post("/jobs/{job_id}/cancel", response_model=ProductionJobRead)
@@ -793,7 +798,11 @@ def cancel_job(
     _user: Annotated[object, Depends(require_roles(*WRITE_ROLES))],
 ) -> ProductionJobRead:
     service = OperationsService(session)
-    return _job_read(session, service.cancel_job(job_id))
+    job = service.cancel_job(job_id)
+    result = _job_read(session, job)
+    session.delete(job)
+    session.flush()
+    return result
 
 
 @production.get("/summary", response_model=ProductionSummary)

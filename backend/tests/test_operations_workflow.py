@@ -149,7 +149,7 @@ async def test_relationships_and_overbooking_are_checked_before_writing(client):
     )
     assert blocked.status_code == 409
     assert (await client.post(f"/api/v1/production/jobs/{first['id']}/cancel")).status_code == 200
-    assert (await client.post(f"/api/v1/production/jobs/{first['id']}/cancel")).status_code == 409
+    assert (await client.post(f"/api/v1/production/jobs/{first['id']}/cancel")).status_code == 404
     await post(
         client,
         "production/jobs",
@@ -310,7 +310,7 @@ async def test_simultaneous_finish_consumes_stock_once(client):
     responses = await asyncio.gather(
         *[client.post(f"/api/v1/production/jobs/{job['id']}/finish") for _ in range(2)]
     )
-    assert sorted(r.status_code for r in responses) == [200, 409]
+    assert sorted(r.status_code for r in responses) == [200, 404]
     assert Decimal((await get_item(client, filament["id"]))["quantity"]) == Decimal("987.5")
     assert Decimal((await get_item(client, product["id"]))["quantity"]) == 1
 

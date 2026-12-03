@@ -181,6 +181,7 @@ class Order(Base, TimestampMixin):
     customer_address: Mapped[str | None] = mapped_column(Text, nullable=True)
     status: Mapped[str] = mapped_column(Text, nullable=False, default="NEW")
     status_before_cancel: Mapped[str | None] = mapped_column(Text, nullable=True)
+    stock_deducted: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     channel: Mapped[str] = mapped_column(Text, nullable=False, default="direct")
     discount_type: Mapped[str] = mapped_column(Text, nullable=False, default="AMOUNT")
     discount_value: Mapped[Decimal] = mapped_column(ScaledMoneyType, nullable=False, default=Decimal(0))
@@ -389,3 +390,24 @@ class ProductionFilament(Base):
 
     job: Mapped[ProductionJob] = relationship(back_populates="filaments")
     item: Mapped[InventoryItem | None] = relationship(lazy="selectin")
+
+
+class ProductionRecipe(Base):
+    """Latest reusable recipe/cost per product, independent of job history."""
+    __tablename__ = "production_recipes"
+    product_id: Mapped[str] = mapped_column(Text, ForeignKey("inventory_items.id", ondelete="CASCADE"), primary_key=True)
+    unit_cost: Mapped[Decimal] = mapped_column(ScaledMoneyType, nullable=False, default=Decimal(0))
+    filaments: Mapped[list[ProductionRecipeFilament]] = relationship(
+        back_populates="recipe", cascade="all, delete-orphan", order_by="ProductionRecipeFilament.position"
+    )
+
+
+class ProductionRecipeFilament(Base):
+    __tablename__ = "production_recipe_filaments"
+    id: Mapped[str] = mapped_column(Text, primary_key=True)
+    product_id: Mapped[str] = mapped_column(Text, ForeignKey("production_recipes.product_id", ondelete="CASCADE"), nullable=False)
+    position: Mapped[int] = mapped_column(Integer, nullable=False)
+    filament_item_id: Mapped[str | None] = mapped_column(Text, ForeignKey("inventory_items.id", ondelete="SET NULL"))
+    grams_per_unit: Mapped[Decimal] = mapped_column(ScaledMoneyType, nullable=False)
+    unit_cost: Mapped[Decimal] = mapped_column(ScaledMoneyType, nullable=False)
+    recipe: Mapped[ProductionRecipe] = relationship(back_populates="filaments")

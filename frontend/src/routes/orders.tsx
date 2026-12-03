@@ -384,6 +384,8 @@ export function OrdersPage(): React.JSX.Element {
   const invalidate = (): void => {
     void queryClient.invalidateQueries({ queryKey: ["orders"] });
     void queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+    void queryClient.invalidateQueries({ queryKey: ["production"] });
+    void queryClient.invalidateQueries({ queryKey: ["warehouse"] });
   };
 
   const createOrder = useMutation({
