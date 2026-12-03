@@ -1,6 +1,6 @@
 [project]
 name = "noa-accounting"
-version = "1.0.33"
+version = "1.0.34"
 description = "NOA — Persian accounting & operations app for 3D-printing businesses (FastAPI + SQLite)"
 requires-python = ">=3.11"
 readme = "README.md"
