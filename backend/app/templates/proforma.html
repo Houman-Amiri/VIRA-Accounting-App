@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>پیش‌فاکتور فروش {{ order.order_number }}</title>
+  <style>
+    /* Self-hosted OFL fonts: no OS font installation or network dependency. */
+    @font-face { font-family: Vazirmatn; src: url("{{ font_regular_url }}") format("truetype"); font-weight: 400; }
+    @font-face { font-family: Vazirmatn; src: url("{{ font_bold_url }}") format("truetype"); font-weight: 700; }
+    @page { size: A4; margin: 18mm 14mm; }
+    body { font-family: Vazirmatn, Tahoma, sans-serif; color: #111; font-size: 12px; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .muted { color: #666; }
+    /* Brand header: the logo on the right (RTL start), the invoice title on the
+       left, one rule under both. The mark is a data: PNG so the document stays
+       self-contained — no file path, no network fetch. */
+    .brand { display: flex; align-items: center; justify-content: space-between;
+             gap: 12px; border-bottom: 2px solid #1b1b3a; padding-bottom: 10px; }
+    .brand-right { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { width: 64px; height: 64px; object-fit: contain; }
+    .brand-name { font-size: 22px; font-weight: 700; letter-spacing: 0.5px;
+                  direction: ltr; unicode-bidi: isolate; }
+    .brand-tagline { font-size: 11px; color: #555; }
+    .brand-left { text-align: left; }
+    .brand-title { font-size: 18px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: right; }
+    th { background: #f4f4f4; }
+    .num { font-family: Vazirmatn, Tahoma, sans-serif; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+    /* «هزینهٔ طراحی» and per-line variables: children of the line above them. */
+    tr.charge td { background: #fafafa; font-size: 11px; color: #333; padding-right: 18px; }
+    .totals { margin-top: 12px; width: 45%; margin-right: 0; margin-left: auto; }
+    .totals td { border: none; padding: 3px 6px; }
+    .totals .grand td { font-weight: bold; border-top: 2px solid #111; }
+    .footer { margin-top: 28px; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  {% set brand_title = "پیش‌فاکتور فروش" %}
+  {% set brand_subtitle = order.order_date_jalali or order.order_date %}
+  {% include "_brand.html" %}
+
+  <table>
+    <tr><th>شماره سفارش</th><td class="num">{{ order.order_number }}</td>
+        <th>تاریخ</th><td class="num">{{ order.order_date_jalali or order.order_date }}</td></tr>
+    <tr><th>مشتری</th><td>{{ order.customer.name }}</td>
+        <th>شماره تماس</th><td class="num">{{ order.customer.phone }}</td></tr>
+    <tr><th>آدرس</th><td colspan="3">{{ order.customer.address }}</td></tr>
+  </table>
+
+  <table>
+    <thead>
+      <tr><th>شرح محصول</th><th>تعداد</th><th>قیمت واحد (تومان)</th><th>جمع (تومان)</th></tr>
+    </thead>
+    <tbody>
+      {% for line in order.lines %}
+      <tr>
+        <td>{{ line.description }}</td>
+        <td class="num">{{ line.quantity }}</td>
+        <td class="num">{{ line.unit_price }}</td>
+        <td class="num">{{ line.line_total }}</td>
+      </tr>
+      {% for charge in line.charges %}
+      <tr class="charge">
+        <td>
+          {{ charge.name }}{% if charge.detail %} <span class="muted">({{ charge.detail }})</span>{% endif %}
+        </td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">{{ charge.amount }}</td>
+      </tr>
+      {% endfor %}
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <table class="totals">
+    <tr><td>جمع اقلام</td><td class="num">{{ order.subtotal }}</td></tr>
+    {% if order.has_charges %}
+    <tr><td>هزینهٔ طراحی و متغیرها</td><td class="num">{{ order.charges_total }}</td></tr>
+    {% endif %}
+    <tr><td>جمع کل پیش از تخفیف (تومان)</td><td class="num">{{ order.subtotal_before_discount }}</td></tr>
+    <tr><td>تخفیف{% if order.discount_detail %} ({{ order.discount_detail }}){% endif %}</td><td class="num">{{ order.discount }}</td></tr>
+    <tr class="grand"><td>مبلغ قابل پرداخت (تومان)</td><td class="num">{{ order.total }}</td></tr>
+  </table>
+
+  <div class="footer">
+    <div>مهر و امضای فروشنده</div>
+    <div>تایید خریدار</div>
+  </div>
+</body>
+</html>

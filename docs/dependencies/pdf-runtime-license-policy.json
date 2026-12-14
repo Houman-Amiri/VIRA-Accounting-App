@@ -1,0 +1,371 @@
+{
+  "schema": 1,
+  "distribution_status": "BLOCKED_PENDING_LICENSE_AND_CORRESPONDING_SOURCE_REVIEW",
+  "vcpkg_commit": "a5f736224e85b32e25a8ffc52562333180396642",
+  "source_archive": {
+    "name": "corresponding-source.zip",
+    "sha256": "259532d2cd8c5d3b176402acdcfb9daadb2cb897d5710010cc198eeabe5401de",
+    "size": 188615875
+  },
+  "packages": {
+    "brotli": {
+      "expected_declared_license": "MIT",
+      "selected_license": "MIT",
+      "basis": "Retain the full declared license expression and original notices. For LGPL or-later terms the proposed compliance baseline is version 2.1. No-DLL packages are NOT assumed irrelevant to static/header use."
+    },
+    "bzip2": {
+      "expected_declared_license": "bzip2-1.0.6",
+      "selected_license": "bzip2-1.0.6",
+      "basis": "Retain the full declared license expression and original notices. For LGPL or-later terms the proposed compliance baseline is version 2.1. No-DLL packages are NOT assumed irrelevant to static/header use."
+    },
+    "cairo": {
+      "expected_declared_license": "LGPL-2.1-only OR MPL-1.1",
+      "selected_license": "LGPL-2.1-only",
+      "basis": "Choose LGPL rather than MPL-1.1; retain notices conservatively even though no DLL from this package is selected."
+    },
+    "dirent": {
+      "expected_declared_license": "MIT",
+      "selected_license": "MIT",
+      "basis": "Retain the full declared license expression and original notices. For LGPL or-later terms the proposed compliance baseline is version 2.1. No-DLL packages are NOT assumed irrelevant to static/header use."
+    },
+    "expat": {
+      "expected_declared_license": "MIT AND CC0-1.0",
+      "selected_license": "MIT AND CC0-1.0",
+      "basis": "Retain the full declared license expression and original notices. For LGPL or-later terms the proposed compliance baseline is version 2.1. No-DLL packages are NOT assumed irrelevant to static/header use."
+    },
+    "fontconfig": {
+      "expected_declared_license": "MIT",
+      "selected_license": "MIT",
+      "basis": "Retain the full declared license expression and original notices. For LGPL or-later terms the proposed compliance baseline is version 2.1. No-DLL packages are NOT assumed irrelevant to static/header use."
+    },
+    "freetype": {
+      "expected_declared_license": "FTL OR GPL-2.0-or-later",
+      "selected_license": "FTL",
+      "basis": "Choose FTL, not GPL; include the FreeType attribution and contributed-driver/hash/zlib/HarfBuzz notices."
+    },
+    "fribidi": {
+      "expected_declared_license": "LGPL-2.1-or-later AND Unicode-3.0",
+      "selected_license": "LGPL-2.1-or-later AND Unicode-3.0",
+      "basis": "Retain the full declared license expression and original notices. For LGPL or-later terms the proposed compliance baseline is version 2.1. No-DLL packages are NOT assumed irrelevant to static/header use."
+    },
+    "gettext-libintl": {
+      "expected_declared_license": "LGPL-2.1-or-later",
+      "selected_license": "LGPL-2.1-or-later",
+      "basis": "Retain the full declared license expression and original notices. For LGPL or-later terms the proposed compliance baseline is version 2.1. No-DLL packages are NOT assumed irrelevant to static/header use."
+    },
+    "glib": {
+      "expected_declared_license": "LGPL-2.1-or-later AND (LGPL-2.1-only OR MPL-1.1)",
+      "selected_license": "LGPL-2.1-or-later AND LGPL-2.1-only",
+      "basis": "Choose LGPL-2.1-only for the LGPL/MPL alternative; exercise the 2.1 option for or-later library components."
+    },
+    "harfbuzz": {
+      "expected_declared_license": "MIT-Modern-Variant AND MIT",
+      "selected_license": "MIT-Modern-Variant AND MIT",
+      "basis": "Retain the full declared license expression and original notices. For LGPL or-later terms the proposed compliance baseline is version 2.1. No-DLL packages are NOT assumed irrelevant to static/header use."
+    },
+    "libffi": {
+      "expected_declared_license": "MIT",
+      "selected_license": "MIT",
+      "basis": "Retain the full declared license expression and original notices. For LGPL or-later terms the proposed compliance baseline is version 2.1. No-DLL packages are NOT assumed irrelevant to static/header use."
+    },
+    "libiconv": {
+      "expected_declared_license": null,
+      "selected_license": "LGPL-2.1-or-later (libraries only)",
+      "basis": "No port SPDX declaration. Original copyright explicitly places libiconv/libcharset libraries and headers under LGPL; GPL iconv CLI/documentation are not native-runtime DLLs. Preserve BOTH original license texts."
+    },
+    "libpng": {
+      "expected_declared_license": "libpng-2.0",
+      "selected_license": "libpng-2.0",
+      "basis": "Retain the full declared license expression and original notices. For LGPL or-later terms the proposed compliance baseline is version 2.1. No-DLL packages are NOT assumed irrelevant to static/header use."
+    },
+    "pango": {
+      "expected_declared_license": "LGPL-2.0-or-later",
+      "selected_license": "LGPL-2.1-only",
+      "basis": "Exercise the LGPL-2.0-or-later permission to use LGPL 2.1; no change to upstream license."
+    },
+    "pcre2": {
+      "expected_declared_license": "BSD-3-Clause",
+      "selected_license": "(BSD-3-Clause WITH PCRE2-exception) AND BSD-2-Clause",
+      "basis": "Upstream LICENCE.md supersedes the incomplete COPYING forwarding stub. Preserve the PCRE2 binary exception and separate SLJIT notice; do not rely on that exception to omit notices."
+    },
+    "pixman": {
+      "expected_declared_license": "MIT AND BSD-2-Clause",
+      "selected_license": "MIT AND BSD-2-Clause",
+      "basis": "Retain the full declared license expression and original notices. For LGPL or-later terms the proposed compliance baseline is version 2.1. No-DLL packages are NOT assumed irrelevant to static/header use."
+    },
+    "pthread": {
+      "expected_declared_license": null,
+      "selected_license": "DELEGATED_TO_pthreads_Apache-2.0",
+      "basis": "Verified metadata-only alias, with no DLL/source of its own; delegate only to pthreads."
+    },
+    "pthreads": {
+      "expected_declared_license": "Apache-2.0",
+      "selected_license": "Apache-2.0",
+      "basis": "Retain the full declared license expression and original notices. For LGPL or-later terms the proposed compliance baseline is version 2.1. No-DLL packages are NOT assumed irrelevant to static/header use."
+    },
+    "zlib": {
+      "expected_declared_license": "Zlib",
+      "selected_license": "Zlib",
+      "basis": "Retain the full declared license expression and original notices. For LGPL or-later terms the proposed compliance baseline is version 2.1. No-DLL packages are NOT assumed irrelevant to static/header use."
+    }
+  },
+  "supplements": {
+    "pcre2-full-license": {
+      "package": "pcre2",
+      "relative_path": "LICENCE.md",
+      "minimum_bytes": 3000,
+      "required_text": [
+        "BSD-3-Clause WITH PCRE2-exception",
+        "Redistributions in binary form"
+      ]
+    },
+    "pcre2-sljit-license": {
+      "package": "pcre2",
+      "relative_path": "deps/sljit/LICENSE",
+      "minimum_bytes": 900,
+      "required_text": [
+        "Redistribution and use",
+        "AS IS"
+      ]
+    },
+    "freetype-bdf": {
+      "package": "freetype",
+      "relative_path": "src/bdf/README",
+      "minimum_bytes": 100,
+      "required_text": []
+    },
+    "freetype-pcf": {
+      "package": "freetype",
+      "relative_path": "src/pcf/README",
+      "minimum_bytes": 100,
+      "required_text": []
+    },
+    "freetype-hash-c": {
+      "package": "freetype",
+      "relative_path": "src/base/fthash.c",
+      "minimum_bytes": 100,
+      "required_text": []
+    },
+    "freetype-hash-h": {
+      "package": "freetype",
+      "relative_path": "include/freetype/internal/fthash.h",
+      "minimum_bytes": 100,
+      "required_text": []
+    },
+    "freetype-zlib": {
+      "package": "freetype",
+      "relative_path": "src/gzip/zlib.h",
+      "minimum_bytes": 100,
+      "required_text": []
+    },
+    "freetype-harfbuzz-c": {
+      "package": "freetype",
+      "relative_path": "src/autofit/ft-hb-ft.c",
+      "minimum_bytes": 100,
+      "required_text": []
+    },
+    "freetype-harfbuzz-decls": {
+      "package": "freetype",
+      "relative_path": "src/autofit/ft-hb-decls.h",
+      "minimum_bytes": 100,
+      "required_text": []
+    },
+    "freetype-harfbuzz-types": {
+      "package": "freetype",
+      "relative_path": "src/autofit/ft-hb-types.h",
+      "minimum_bytes": 100,
+      "required_text": []
+    },
+    "freetype-harfbuzz-scripts": {
+      "package": "freetype",
+      "relative_path": "src/autofit/hb-script-list.h",
+      "minimum_bytes": 100,
+      "required_text": []
+    }
+  },
+  "open_gates": [
+    {
+      "id": "COMPLETE_COMPONENT_LEGAL_REVIEW",
+      "requirement": "Review original and supplemental texts, subcomponents, selected LGPL/FTL alternatives, static/header dependencies; prepared notices are not legal sign-off.",
+      "progress": {
+        "private_inline_notice_present_in_compiled_source": true,
+        "private_noticed_archive_build_proof": "docs/dependencies/pdf-noticed-archive-build-proof.json",
+        "legal_notice_completeness_approved": false,
+        "gate_closed": false
+      }
+    },
+    {
+      "id": "COMPILER_CRT_TERMS",
+      "requirement": "Record exact MSVC/Windows SDK versions and applicable redistribution terms for the statically linked target CRT. No inferred Microsoft permission.",
+      "progress": {
+        "original_compiler_evidence": "docs/dependencies/pdf-native-original-compiler-evidence.json",
+        "actual_original_msvc": "19.51.36260.0",
+        "actual_original_toolset": "v145 / VS 18 Enterprise / tools path 14.51.36231",
+        "actual_original_sdk_rc": "10.0.26100.0",
+        "installed_terms_evidence": "docs/dependencies/pdf-native-installed-terms-evidence.json",
+        "official_2026_terms_review": "docs/dependencies/pdf-crt-official-reference-review.json",
+        "entitlement_and_static_component_mapping": "PENDING_NOT_INFERRED_FROM_RUNNER_OR_REDIST_LIST",
+        "gate_closed": false,
+        "separate_static_probe": "docs/dependencies/pdf-crt-static-probe-proof.json",
+        "probe_is_original_native_link_map": false
+      }
+    },
+    {
+      "id": "BUILD_SCRIPT_PERMISSIONS_AND_COMPLETENESS",
+      "requirement": "Owner confirmed MIT for explicitly scoped native PDF build files and derivatives; no application/staging/third-party grant. Native-only entry point and isolated baseline build proof are tracked separately from the historical app-dependent workflow. Recipient-ready source/recipe assembly and applicable toolchain prerequisites still need review.",
+      "progress": {
+        "scoped_native_build_permissions": "OWNER_CONFIRMED_MIT",
+        "scope_file": "docs/dependencies/pdf-build-script-license-scope.json",
+        "standalone_recipe_completeness": "NATIVE_BASELINE_AND_LOCAL_MODIFIED_SOURCE_BUILD_VERIFIED_RECIPIENT_PUBLIC_DELIVERY_REVIEW_PENDING",
+        "gate_closed": false,
+        "licensed_files": 14,
+        "native_only_entry_point": "scripts/rebuild_pdf_native.ps1",
+        "standalone_recipe_guide": "docs/dependencies/pdf-native-rebuild-guide.md",
+        "independent_rebuild_proof": "docs/dependencies/pdf-native-rebuild-proof-run.json",
+        "independent_baseline_run_id": 39108011284,
+        "verified_source_trees": 20,
+        "verified_native_dlls": 21,
+        "recipient_kit_assembly": "PRIVATE_CI_ASSEMBLY_AND_EXTRACTED_TREES_VERIFIED",
+        "source_kit_proof": "docs/dependencies/pdf-source-kit-proof.json",
+        "local_preferred_source_replay": "NATIVE_BUILD_20_TREES_21_DLL_ORIGINS_AND_EXECUTED_MODIFIED_PANGO_VERIFIED",
+        "local_source_replay_proof": "docs/dependencies/pdf-local-source-replay-proof.json",
+        "local_source_replay_run_id": 39146630126,
+        "local_modified_build_is_distribution_candidate": false,
+        "new_modified_corresponding_source_archive_prepared": true,
+        "modified_source_kit_proof": "docs/dependencies/pdf-modified-source-kit-proof.json",
+        "new_native_build_from_modified_review_envelope_proven": false,
+        "noticed_archive_actual_native_build_and_app_pdf": "SUCCESS_20_TREES_21_DLLS_FROM_DOWNLOADED_NOTICED_ARCHIVE",
+        "noticed_archive_build_proof": "docs/dependencies/pdf-noticed-archive-build-proof.json",
+        "noticed_archive_run_id": 39165372821,
+        "new_native_build_from_noticed_source_envelope_proven": true,
+        "prior_unnoticed_review_envelope_build_claim_remains_false": true
+      }
+    },
+    {
+      "id": "RECIPIENT_SOURCE_DELIVERY",
+      "requirement": "At an explicitly authorized release, supply the exact source archive plus complete licensed recipe sidecar and notices alongside every relevant native binary/delta; verify anonymous download and hashes. Actions artifacts, even 90-day copies, are not durable recipient source delivery.",
+      "progress": {
+        "private_kit_assembled": true,
+        "public_durable_download_verified": false,
+        "source_kit_proof": "docs/dependencies/pdf-source-kit-proof.json",
+        "gate_closed": false,
+        "private_modified_source_archive_prepared": true,
+        "modified_source_kit_proof": "docs/dependencies/pdf-modified-source-kit-proof.json",
+        "modified_source_archive_sha256": "1d56fe9a3305f3b9bb7a741dbb697b7d5b9a80a74a1c7bb172e91895ea311921",
+        "actual_windows_artifact_extraction_and_recipe_preparation_verified": true,
+        "inline_modified_file_notice_compliance_approved": false,
+        "noticed_modified_source_archive_sha256": "b1078a6bba74d86565b97694c8ac2afc6adf15c045a843cdbf55cb08f6226fc2",
+        "noticed_archive_build_proof": "docs/dependencies/pdf-noticed-archive-build-proof.json",
+        "inline_change_date_notice_present_in_compiled_source": true
+      }
+    },
+    {
+      "id": "LGPL_SHARED_LIBRARY_REPLACEMENT",
+      "requirement": "Test replacing a compatible LGPL DLL in the actual installed Unicode-path app; compatible EULA must permit modification and reverse engineering for debugging library modifications; no integrity/signature policy may silently prohibit replacement.",
+      "progress": {
+        "private_modified_source_app_pdf": "VERIFIED_RELOCATED_PRODUCTION_CPYTHON_NOT_INSTALLED_REPLACEMENT",
+        "private_consumer_proof": "docs/dependencies/pdf-local-source-app-consumer-proof.json",
+        "private_consumer_run_id": 39153212109,
+        "observed_pango_version_string": "1.58.0-vira-local-source",
+        "actual_installed_replacement_proven": false,
+        "eula_compatibility_approved": false,
+        "gate_closed": false,
+        "private_noticed_archive_render_proven": true,
+        "private_noticed_archive_proof": "docs/dependencies/pdf-noticed-archive-build-proof.json"
+      }
+    },
+    {
+      "id": "PRODUCTION_BOOTSTRAP_UPDATES_AND_ACCEPTANCE",
+      "requirement": "Safe Unicode font/bootstrap, clean-machine Inno installation, native delta update and rollback with unchanged business data, followed by deferred installed-user testing.",
+      "progress": {
+        "private_payload_pdf_vazirmatn_and_digits": "VERIFIED_WITH_LOCALLY_SOURCE_BUILT_ENGINE",
+        "private_consumer_proof": "docs/dependencies/pdf-local-source-app-consumer-proof.json",
+        "production_fontconfig_unicode_environment_proven": false,
+        "ordinary_native_bootstrap_and_delta_integrated": false,
+        "installed_user_acceptance": "DEFERRED_NOT_ACCEPTED",
+        "gate_closed": false,
+        "private_noticed_archive_pdf_vazirmatn_and_digits": "VERIFIED_NOT_PRODUCTION_BOOTSTRAP_OR_INSTALLED_ACCEPTANCE",
+        "private_explicit_memory_config_python_utf8_and_windows_process_acp": "VERIFIED_TWO_PRIVATE_PE_MANIFEST_MODIFIED_CPYTHON_PROCESSES_NOT_ORDINARY_LAUNCHER",
+        "private_unicode_bootstrap_proof": "docs/dependencies/pdf-unicode-bootstrap-proof.json",
+        "private_unicode_bootstrap_run_id": 39175100427,
+        "private_bootstrap_stock_preflight": "SEPARATE_PINNED_27_DLL_SDK_NOT_21_DLL_SOURCE_PROVENANCE",
+        "private_cpython_pe_manifest_changed": true,
+        "original_cpython_manifest_settings_preserved": true,
+        "production_cpython_manifest_signing_and_notices_review": "OPEN_NOT_APPROVED",
+        "minimum_supported_windows_review": "OPEN_PRIVATE_ACTIVE_CODE_PAGE_REQUIRES_1903_PLUS_NOT_ALL_WINDOWS_VERSIONS_TESTED",
+        "private_pre_import_launcher": "VERIFIED_ISOLATED_NO_SITE_STOCK_SDK_27_DLLS_NOT_SOURCE21_PAIR_OR_HTTP_STARTUP",
+        "private_pre_import_launcher_proof": "docs/dependencies/pdf-private-launcher-proof.json",
+        "private_pre_import_launcher_run_id": 39182480848,
+        "private_launcher_with_fresh_source21_dlls_proven": true,
+        "private_launcher_http_startup_proven": true,
+        "private_launcher_http_startup_scope": "CI_LOOPBACK_ACTUAL_FACTORY_WITH_PROCESS_LOCAL_FONT_ADAPTER_NOT_NORMAL_STARTUP",
+        "private_http_proof": "docs/dependencies/pdf-private-http-proof.json",
+        "private_http_run_id": 39215968473,
+        "ordinary_production_http_startup_proven": false,
+        "private_source21_real_http_scope": "VERIFIED_PRIVATE_NO_SITE_REAL_FACTORY_WITH_PROCESS_LOCAL_QA_FONT_ADAPTER_NOT_ORDINARY_STARTUP",
+        "private_source21_http_run_id": 39226693623,
+        "private_source21_http_proof": "docs/dependencies/pdf-source-http-proof.json",
+        "private_source21_native_audit_sha256": "9cdb03d862df1ead6f19c30f77f469abc98173cd6b4d1580113700523087e568",
+        "private_app_owned_font_dispatch_prepared": true,
+        "private_app_owned_font_dispatch_scope": "VERIFIED_PRIVATE_FACTORY_POLICY_NO_QA_RENDERER_REPLACEMENT_NOT_ORDINARY_STARTUP",
+        "private_app_owned_font_dispatch_windows_http_proven": true,
+        "private_source21_app_owned_http_pair_proven": true,
+        "private_app_owned_font_dispatch_report": "docs/reports/pdf-app-owned-http-fa.md",
+        "private_app_owned_font_dispatch_preparation_report": "docs/reports/pdf-app-owned-preparation-fa.md",
+        "private_app_owned_sdk_http_proof": "docs/dependencies/pdf-app-owned-sdk-http-proof.json",
+        "private_app_owned_sdk_http_run_id": 39243690293,
+        "private_app_owned_source_http_proof": "docs/dependencies/pdf-app-owned-source-http-proof.json",
+        "private_app_owned_source_http_run_id": 39243690330,
+        "private_app_owned_source_native_audit_sha256": "447f7c3ca3635f44a859fbc993cb4aa4f3120f06f6af1c692080a2c86b7485b8",
+        "private_app_bootstrap_preflight_prepared": true,
+        "private_app_bootstrap_preflight_scope": "READ_ONLY_STDLIB_SDK27_PLAN_NOT_NATIVE_ACTIVATION",
+        "private_app_bootstrap_preflight_evidence": "docs/dependencies/pdf-bootstrap-preparation-evidence.json",
+        "private_app_bootstrap_preflight_report": "docs/reports/pdf-bootstrap-preparation-fa.md",
+        "private_app_bootstrap_real_windows_preflight_proven": true,
+        "private_app_bootstrap_native_activation_implemented": true,
+        "private_app_bootstrap_source21_supported": true,
+        "private_app_bootstrap_preflight_local_verified_at_utc": "2026-10-19T13:04:33.875958+00:00",
+        "private_app_bootstrap_sdk_activation_scope": "PRIVATE_WINDOWS_SDK27_APP_OWNED_CONTEXT_AND_HTTP_NOT_ORDINARY_STARTUP",
+        "private_app_bootstrap_sdk_activation_http_proven": true,
+        "private_app_bootstrap_sdk_activation_run_id": 39286484245,
+        "private_app_bootstrap_sdk_activation_proof": "docs/dependencies/pdf-bootstrap-sdk-http-proof.json",
+        "private_app_bootstrap_sdk_activation_report": "docs/reports/pdf-bootstrap-sdk-http-fa.md",
+        "private_app_bootstrap_source21_activation_proven": true,
+        "private_app_bootstrap_source21_activation_scope": "READINESS_PHASE1_PRIVATE_NOTICED_COLD20_TREE21_DLL_APP_OWNED_BOOTSTRAP_HTTP_NOT_ORDINARY_STARTUP",
+        "private_app_bootstrap_source21_activation_run_id": 39388243191,
+        "private_app_bootstrap_source21_activation_proof": "docs/dependencies/pdf-bootstrap-source-http-proof.json",
+        "private_app_bootstrap_source21_activation_report": "docs/reports/readiness-phase1-source-bootstrap-fa.md",
+        "private_app_bootstrap_source21_native_audit_sha256": "7b95ee89d0319570f8a3a7dcd18173dbce2ea5fdc0c524e0276c61a357f4e358",
+        "remaining_readiness_phase1_of6_private_source_bootstrap_completed": true,
+        "private_app_bootstrap_source21_first_final_ci_failure_record": "docs/dependencies/pdf-bootstrap-source-final-ci-failure.json",
+        "remaining_readiness_phase2_of6_real_cmd_private_source_completed": true,
+        "private_real_cmd_app_owned_startup_proven": true,
+        "private_real_cmd_app_owned_startup_scope": "REAL_START_VIRA_CMD_EXPLICIT_PRIVATE_SOURCE_ONLY_NOT_ORDINARY_DEFAULT_OR_INSTALLED_ACCEPTANCE",
+        "private_real_cmd_source_run_id": 39437161409,
+        "private_real_cmd_source_job_id": 118679715648,
+        "private_real_cmd_source_proof": "docs/dependencies/pdf-desktop-source-http-proof.json",
+        "private_real_cmd_source_report": "docs/reports/readiness-phase2-desktop-startup-fa.md",
+        "private_real_cmd_source_native_audit_sha256": "1b73804a34668b08f4c79af677d17842e4cc02cf10fca53a1f34029a12983630",
+        "private_real_cmd_full_artifact_lossless_recovery_run_id": 39447134103,
+        "private_real_cmd_source_frozen_implementation_head": "f64649eee502d6a29547798e386f5572d3dd5e3c",
+        "private_real_cmd_source_new_pdf_count": 8,
+        "private_real_cmd_source_restart_and_persistent_session_proven": true,
+        "private_real_cmd_prior_driver_failure": "docs/dependencies/pdf-desktop-source-driver-failure.json",
+        "private_real_cmd_prior_logging_failure": "docs/dependencies/pdf-desktop-source-logging-failure.json",
+        "ordinary_default_source_startup_enabled": false,
+        "native_installer_delta_rollback_proven": false,
+        "remaining_readiness_phase3_of6_status": "ACTIVE_INCOMPLETE_NO_REAL_NATIVE_INSTALL_DELTA_ROLLBACK_ACCEPTANCE",
+        "private_native_installer_update_work_report": "docs/reports/readiness-phase3-native-install-update-fa.md",
+        "private_native_installer_preset_prepared": true,
+        "private_native_installer_actual_source21_proven": false,
+        "private_native_delta_rollback_actual_source21_proven": false,
+        "private_inno_opaque_fixture_install_uninstall_proven": true,
+        "private_inno_limited_proof": "docs/dependencies/phase3-inno-limited-preflight-proof.json",
+        "private_inno_limited_run_id": 39585771427,
+        "private_inno_limited_scope": "REAL_INNO_OPAQUE_TEST_PAYLOAD_NO_SOURCE21_RUNTIME_OR_DELTA_ACCEPTANCE",
+        "inno_compiler_6_7_1_commercial_distribution_entitlement": "OPEN_NOT_INFERRED_FROM_NON_COMMERCIAL_USE_ONLY_BANNER"
+      }
+    }
+  ],
+  "inventory_fingerprint_sha256": "092dc8711f17749458ba9fef0dba467a2ae6657b6fe820a182d2feb6b55541fc"
+}

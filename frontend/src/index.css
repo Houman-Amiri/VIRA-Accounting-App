@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm cream canvas and pale-green secondary surfaces; dark tokens below
+       stay unchanged. Text, semantic colors and input borders retain AA contrast. */
+    color-scheme: light;
+    --background: 45 45% 96%;
+    --foreground: 224 71% 4%;
+    --card: 60 33% 99%;
+    --card-foreground: 224 71% 4%;
+    --primary: 221 83% 44%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 90 22% 93%;
+    --secondary-foreground: 221 39% 11%;
+    --muted: 90 18% 93%;
+    --muted-foreground: 220 9% 40%;
+    --accent: 100 24% 89%;
+    --accent-foreground: 221 39% 11%;
+    --destructive: 0 84% 45%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 90 14% 84%;
+    --input: 105 10% 50%;
+    --ring: 221 83% 44%;
+    --positive: 152 69% 24%;
+    --negative: 0 72% 40%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* native widgets (select popups, scrollbars, date pickers) follow the theme —
+       without this the OS paints a white popup under our white text (v1.0.5 fix) */
+    color-scheme: dark;
+    --background: 224 71% 4%;
+    --foreground: 210 20% 98%;
+    --card: 224 47% 8%;
+    --card-foreground: 210 20% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 222 47% 13%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 222 47% 13%;
+    --muted-foreground: 217 10% 65%;
+    --accent: 222 47% 17%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 222 47% 17%;
+    --input: 222 47% 17%;
+    --ring: 217 91% 60%;
+    --positive: 152 69% 45%;
+    --negative: 0 72% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv01";
+  }
+
+  /* Native <select>: theme both the closed control and the OS popup list so
+     option text can never be white-on-white in dark mode (v1.0.5 fix). */
+  select {
+    @apply bg-background text-foreground;
+  }
+  select option,
+  select optgroup {
+    background-color: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+  }
+  select option:checked {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+  select:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  select:disabled {
+    background-color: hsl(var(--muted));
+    color: hsl(var(--muted-foreground));
+    cursor: not-allowed;
+    opacity: 1;
+  }
+  select option:disabled,
+  select optgroup:disabled,
+  select optgroup:disabled option {
+    background-color: hsl(var(--card));
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Keep OS high-contrast colors authoritative, including selected/disabled
+     options. Never force our light/dark palette over accessibility settings. */
+  @media (forced-colors: active) {
+    select,
+    select option,
+    select optgroup {
+      forced-color-adjust: auto;
+    }
+    select option:checked {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    select:disabled,
+    select option:disabled,
+    select optgroup:disabled,
+    select optgroup:disabled option {
+      color: GrayText;
+    }
+    select:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+
+  /* Financial figures use the shared Vazirmatn font; preserve tabular digits and LTR isolation */
+  .num {
+    @apply font-sans tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+}
+
+/* --- Print-to-PDF: Jalali reports stay RTL; chrome hidden (Phase 7 §3) --- */
+@media print {
+  .print\:hidden {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

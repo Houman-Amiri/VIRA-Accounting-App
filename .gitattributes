@@ -1,0 +1,17 @@
+# Consistent line endings
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+
+# Binary
+*.xlsx binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.ttf binary
+*.woff2 binary
+
+# Generated legal notices retain upstream CRLF bytes inside their combined text.
+# Never normalize this hash-pinned file on add/checkout (including Windows).
+docs/dependencies/pdf-runtime-THIRD-PARTY-NOTICES.txt -text

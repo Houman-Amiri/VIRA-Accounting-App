@@ -1,0 +1,178 @@
+{
+  "role": "PRIVATE_OLD_PYTHON_CLONE_INTEGRITY_IMPLEMENTED_NOT_NATIVE_TRANSACTION_PROOF",
+  "last_runtime_ci": [
+    {
+      "id": 40186562664,
+      "revision": "36a99fd3aec3ea80f13409536df96e3ee22edc9b",
+      "url": "https://github.com/Houman-Amiri/VIRA-Accounting-App/actions/runs/40186562664",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 121148473289,
+          "name": "Playwright e2e (native processes)",
+          "conclusion": "success"
+        },
+        {
+          "id": 121148473402,
+          "name": "Frontend \u2014 lint, types, contract, tests, build",
+          "conclusion": "success"
+        },
+        {
+          "id": 121148473406,
+          "name": "Windows-native smoke (SQLite paths, venv, build)",
+          "conclusion": "success"
+        },
+        {
+          "id": 121148473411,
+          "name": "OpenAPI contract is in sync",
+          "conclusion": "success"
+        },
+        {
+          "id": 121148473417,
+          "name": "Backend \u2014 lint, type, security, tests",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 40186562661,
+      "revision": "36a99fd3aec3ea80f13409536df96e3ee22edc9b",
+      "url": "https://github.com/Houman-Amiri/VIRA-Accounting-App/actions/runs/40186562661",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 121148473092,
+          "name": "windows-preflight",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "local_python_suite": {
+    "passed": 1137,
+    "seconds": 82.54,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "ruff": "PASS",
+  "mypy": "PASS90",
+  "bandit": "PASS",
+  "pip_audit": "no_known_vulnerabilities_local_project_unlisted",
+  "new_windows_ast_controls": {
+    "count": 12,
+    "executed": true,
+    "opaque_interpreter_bytes_never_executed": true,
+    "host": "pwsh",
+    "run": 40189290266,
+    "job": 121156634230,
+    "conclusion": "success"
+  },
+  "clone_verification": "full_exact_file_set_size_sha_and_no_reparse_before_executable_invocation",
+  "existing_native_b_run": 40183092030,
+  "existing_native_b_job": 121138959651,
+  "existing_native_b_observed": "FAILED_TARGET_STEP_2026-10-25T11:42Z_NOT_NATIVE_SUCCESS",
+  "queued_native_transaction_run_before_this_push": 40186562685,
+  "actual_native_b_audit_collected": false,
+  "actual_native_delta_rollback_collected": false,
+  "crash_stale_lock_recovery_proven": false,
+  "phase3_complete": false,
+  "release_authorized": false,
+  "helper_runtime_revision": "7bb72e0",
+  "full_runtime_ci": {
+    "run": 40189290259,
+    "conclusion": "success",
+    "all_five_jobs_success": true
+  },
+  "latest_all_extras_local_suite": {
+    "passed": 1150,
+    "seconds": 82.13,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "ruff": "PASS",
+    "mypy": "PASS90",
+    "bandit": "PASS",
+    "pip_audit": "no_known_vulnerabilities_local_project_unlisted"
+  },
+  "native_b_diagnostics": {
+    "artifact": 12597309662,
+    "artifact_bytes": 27111,
+    "artifact_download_from_sandbox": "EOF",
+    "job_log_download_from_sandbox": "EOF",
+    "dedicated_read_only_GHA_recovery_added": true,
+    "cause_known": true,
+    "recovery_runs": [
+      40190140988,
+      40190246599,
+      40190349999
+    ],
+    "artifact_zip_sha256": "852e6a1b7b6cdb818115c8d6a00e82b736321d721968065f75eab7cccaacc05a",
+    "compile_and_native_audit_success_per_original_log": true,
+    "failed_gate": "slash_only_verifier_rejected_Meson_equivalent_dash_MSVC_flags",
+    "corrected_gate": "actual_TU_C_COMPILER_ARGS_accepts_both_with_effective_order_checks",
+    "full_native_admission": false
+  },
+  "desktop51_clone_ast_controls_added_not_yet_executed": false,
+  "desktop51_clone_ast_controls": {
+    "run": 40190140965,
+    "job": 121159189127,
+    "conclusion": "success",
+    "cases": 12,
+    "compiled_helper_or_native_proof": false
+  },
+  "effective_compiler_verifier_runtime_revision": "ecf6865",
+  "effective_compiler_verifier_ci": [
+    {
+      "id": 40190780398,
+      "head": "ecf68651ba2470a0fe8b43f787396032e1a5ab51",
+      "url": "https://github.com/Houman-Amiri/VIRA-Accounting-App/actions/runs/40190780398",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 121161191006,
+          "name": "Backend \u2014 lint, type, security, tests",
+          "conclusion": "success"
+        },
+        {
+          "id": 121161191186,
+          "name": "OpenAPI contract is in sync",
+          "conclusion": "success"
+        },
+        {
+          "id": 121161191214,
+          "name": "Frontend \u2014 lint, types, contract, tests, build",
+          "conclusion": "success"
+        },
+        {
+          "id": 121161191242,
+          "name": "Playwright e2e (native processes)",
+          "conclusion": "success"
+        },
+        {
+          "id": 121161191290,
+          "name": "Windows-native smoke (SQLite paths, venv, build)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 40190780428,
+      "head": "ecf68651ba2470a0fe8b43f787396032e1a5ab51",
+      "url": "https://github.com/Houman-Amiri/VIRA-Accounting-App/actions/runs/40190780428",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 121161134729,
+          "name": "windows-preflight",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "fixed_actual_native_pipeline": {
+    "run": 40190780548,
+    "outcome": "pending_behind_existing_7bb72e0_cold_build",
+    "actual_native_acceptance": false
+  }
+}

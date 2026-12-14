@@ -1,0 +1,8 @@
+dist
+node_modules
+src/api/schema.d.ts
+pnpm-lock.yaml
+coverage
+
+test-results
+playwright-report

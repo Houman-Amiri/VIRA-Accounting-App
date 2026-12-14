@@ -1,0 +1,135 @@
+{
+ "role": "RELEASED_UNSIGNED_UNDER_DATED_OWNER_AUTHORIZATION",
+ "version": "1.0.11",
+ "head": "54cac6a",
+ "built_candidate": {
+  "run": 40658262870,
+  "conclusion": "success",
+  "artifact": 12803862375,
+  "artifact_name": "release-assets-1.0.11",
+  "bytes": 624162714,
+  "sha256": "719922f731b9e28b656bad1e868952d28b55da8302ec4d2a1a0b351a595cf57e",
+  "installer_built": true,
+  "three_direct_deltas_built": true,
+  "windows_install_upgrade_rollback_smoke": "success (the smoke transcript is now teed to a file and every failure is emitted as bounded annotations instead of being lost)",
+  "final_signature_and_complete_checksums_step": "success (unsigned debug mode: no repository signing secret available to this token)",
+  "github_release_published": false,
+  "tag_created": false,
+  "in_app_published_client_updater_step": "success (sudo step-up now retries a restarting backend; the real assertion is printed as its own bounded annotation)",
+  "head": "54cac6aacc7894277999cb7db9505e918945effe",
+  "publish_step": "skipped (branch dry-run: no authorized tag was invoked)"
+ },
+ "defects_found_and_fixed": [
+  "The real in-app updater smoke was conditionally skipped for every version after 1.0.10; the condition is now version-independent and fails loudly when its pinned base is missing.",
+  "The published 1.0.9 client was seeded with the repo migrator, planting revision 0006_item_catalog that a released client cannot resolve; published clients are now seeded on their own revision.",
+  "Delta coverage lists were frozen per version; coverage now follows the built version and requires three older direct baselines.",
+  "Packaging had a single unretried PSGallery install that failed one run; it now retries three times and still fails loudly.",
+  "build_deltas wrote SHA256SUMS before signing and never included the signature; signing now happens first and the signature is checksummed.",
+  "Two CI diagnostics holes hid real failures: a module helper ended the caller's shell with `exit 0`, and the in-app audit left an orphan waitForResponse promise whose rejection killed node before the real assertion printed.",
+  "The Windows smoke ran in-process, so a hard exit dropped its transcript; it now runs in a child shell with a tee'd log and bounded error annotations.",
+  "The bundled CPython was unpinned: `uv python install 3.11` silently moved from 3.11.17 to 3.11.18 between two builds, so the whole python/ tree counted as changed. The interpreter is now pinned (VIRA_PINNED_PYTHON) with a loud drift guard; measured on run 40658262870 this did NOT shrink the 1.0.11 delta (31.1 MB) because that growth is genuine content change, so the benefit applies from the next release.",
+  "The version-independent in-app updater audit compares its --target-version with the payload version.json. The release workflow passes VIRA_VERSION straight from the tag (v1.0.11) while packaging writes 1.0.11, so the first tagged run failed with 'candidate version mismatch'. The audit now normalizes the value and refuses anything that is not exactly X.Y.Z."
+ ],
+ "open_items_blocking_publication": [
+  {
+   "id": "SIGNING_KEY_SECRET",
+   "status": "OWNER_ACTION_PENDING_FOR_NEXT_RELEASE",
+   "detail": "1.0.11 shipped unsigned. Store VIRA_UPDATE_SIGNING_KEY and delete VIRA_UNSIGNED_PUBLICATION_APPROVAL from release.yml so the next release bakes the public key and enforces signatures."
+  },
+  {
+   "id": "LEGAL_GATES",
+   "status": "OPEN_NOT_CLOSED_BY_CODE",
+   "detail": "CRT/LGPL review, recipient corresponding-source delivery, LGPL EULA terms and installed-user acceptance stay open; this publication does not close them."
+  }
+ ],
+ "unchanged": [
+  "actual user installation and data",
+  "no tag",
+  "no public release",
+  "MIT scope limited to 14 native PDF build files"
+ ],
+ "resolved_since_last_record": [
+  "The real in-app updater browser audit now passes end to end for the published 1.0.9 client (run 40515124158).",
+  "A packaged release now bakes the Ed25519 verification key, so an installed client actually enforces latest.json signatures; previously the signature existed but no installed client would check it."
+ ],
+ "tag_created": true,
+ "github_release_published": true,
+ "last_verified": "2026-10-28 run 40668191601 (tag v1.0.11) all jobs and every packaging step success; GitHub Release published and reported as latest.",
+ "delta_sizes_bytes": {
+  "from_v1.0.10": 31112608,
+  "from_v1.0.9": 31120372,
+  "from_v1.0.8": 31123999,
+  "previous_release_from_v1.0.9": 4533932,
+  "note": "The bundle grew only because the three deltas grew (+79.7 MB); the installer and full app package stayed the size of 1.0.10 (+/-1 MB by bundle arithmetic). Cause: this release really replaces many shipped bytes (CPython patch line, WeasyPrint 62->70, Pillow 13, rebuilt Vazirmatn, new native PDF/operations modules)."
+ },
+ "publication_authorization": {
+  "by": "repository owner, explicit in-conversation instruction on 2026-10-28",
+  "mode": "tagged publication without VIRA_UPDATE_SIGNING_KEY",
+  "record": "VIRA_UNSIGNED_PUBLICATION_APPROVAL: owner-authorized-2026-10-28 in .github/workflows/release.yml",
+  "reason": "A GitHub App token cannot create Actions secrets (HTTP 403), so the owner-supplied signing key cannot be stored by this session. Every earlier 1.0.x release was unsigned and no installed client has a baked verification key, so this publication preserves the existing state instead of weakening it.",
+  "effect": "No latest.json.sig in this release; clients verify SHA-256 only. The first release built after the secret exists bakes the public key and starts enforcing signatures; deleting the approval line restores the fail-closed guard.",
+  "legal_gates": "Still open and NOT closed by this publication: complete CRT/LGPL review, recipient corresponding-source delivery, LGPL EULA terms, and installed-user acceptance.",
+  "first_tag_attempt": {
+   "tag": "v1.0.11",
+   "pointed_at": "c092b75",
+   "run": 40663728781,
+   "outcome": "FAILED before publishing: the version-independent in-app updater audit compared the tag value 'v1.0.11' with the packaged '1.0.11' and raised 'candidate version mismatch'. No GitHub Release, no draft and no asset was ever created from that tag, and nothing was published.",
+   "remedy": "The tag was deleted and will be re-created once at the fixed commit; no published artifact existed to rewrite, so no released bytes and no released immutability claim are affected."
+  }
+ },
+ "published": {
+  "tag": "v1.0.11",
+  "tag_commit": "06881947994d9ddcf8e0876d5f32ce791fb6c608",
+  "run": 40668191601,
+  "conclusion": "success",
+  "github_release_published": true,
+  "is_latest": true,
+  "published_at": "2026-10-28T10:25:41Z",
+  "signed": false,
+  "signature_asset_present": false,
+  "artifact": 12808946232,
+  "assets": {
+   "latest.json": {
+    "bytes": null,
+    "sha256": "29c66263f46d66b7bde319f715c1b229d6f9d3f0c6b12fc2533844ea856b470f"
+   },
+   "release-notes-fa.md": {
+    "sha256": "e1163097b9bef03e62c319846dc0eb91a6daa013c9aa9a0a233ed7520fe44ceb"
+   },
+   "SHA256SUMS.txt": {
+    "sha256": "a40236a13797aab92f61ae88844a0ba495f6b392f1967d72c9534599898c264d"
+   },
+   "VIRA-Setup-v1.0.11.exe": {
+    "bytes": 128183000,
+    "sha256": "51d63cf4ed1e2de32e15bdc1ae9e3e9d598c3f9d45d478fe87e4c5bcd2201749"
+   },
+   "vira-updater.exe": {
+    "sha256": "97f7813387097375f10625e2ca6e195a9a7101f3ac6f5bb727f971fe846bb900"
+   },
+   "vira-v1.0.11-app.zip": {
+    "sha256": "47dce592a33e038c58c4a0c109390e2f48e9f0bca0b3f1cad085a36079f13be2"
+   },
+   "VIRA-v1.0.11-delta-from-v1.0.10.zip": {
+    "bytes": 31112608,
+    "sha256": "626b43ac13be58c52a8c8d50aae81873e671a783a628e1b27a39cbf91fbb0cc4"
+   },
+   "VIRA-v1.0.11-delta-from-v1.0.8.zip": {
+    "sha256": "d2f082e3e0298f5873687a83b6d2b784a30568cad33c07bc28d019032ba6d0db"
+   },
+   "VIRA-v1.0.11-delta-from-v1.0.9.zip": {
+    "sha256": "d9c564ee3a2e0d1f2b86312dc64edb9123c5f4a9aebe90506577df92a52f26df"
+   },
+   "vira-v1.0.11-portable.zip": {
+    "sha256": "505ea77664c7fbfddd488a1e72090d5aaec7f5b155204619aab6605b4dface7e"
+   }
+  },
+  "verified_steps": [
+   "full CI (backend, frontend, contract, Playwright, Windows-native)",
+   "real published 1.0.9 client -> 1.0.11 candidate in-app updater audit",
+   "Windows install/upgrade/rollback smoke",
+   "delta validation with the shipped staging validator",
+   "final checksums over every published asset"
+  ],
+  "notes_body_matches": "docs/releases/v1.0.11-fa.md"
+ }
+}
