@@ -289,7 +289,7 @@ jobs:
 
       - name: Upload the real in-app updater assertion on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: in-app-updater-diagnostics
           path: |
@@ -333,7 +333,7 @@ jobs:
         # stays allowed here and nowhere else.
 
       - name: Upload workflow artifact (full setup + assets)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-assets-${{ env.NOA_VERSION }}
           path: dist-release/

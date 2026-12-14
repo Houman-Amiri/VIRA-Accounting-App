@@ -73,7 +73,7 @@ jobs:
           assert x['external_manifest_hash_checked'] is True
           print('::notice title=Native source kit recipient proof::'+json.dumps(x))
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: private-native-source-kit-not-recipient-publication
           path: |

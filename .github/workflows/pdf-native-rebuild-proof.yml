@@ -68,7 +68,7 @@ jobs:
         run: python scripts/audit_pdf_native_rebuild.py --out reports/crt-evidence/original-compiler-evidence.json --emit-group 2
       - name: Compiler evidence group 3
         run: python scripts/audit_pdf_native_rebuild.py --out reports/crt-evidence/original-compiler-evidence.json --emit-group 3
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: native-compiler-and-term-evidence
           path: reports/crt-evidence/
@@ -132,7 +132,7 @@ jobs:
             $source = Join-Path "$env:RUNNER_TEMP/native-rebuild-work" $file
             if (Test-Path $source) { Copy-Item $source reports/native-rebuild/ }
           }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: independent-native-rebuild-evidence-no-dlls
