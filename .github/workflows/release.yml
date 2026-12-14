@@ -68,7 +68,7 @@ jobs:
             echo "Signed tagged publication: the update verification key will be baked into the payload."
           }
 
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
 
