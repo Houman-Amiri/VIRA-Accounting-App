@@ -23,7 +23,7 @@ jobs:
       GH_REPO: ${{ github.repository }}
       GROUP: ${{ matrix.group }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: a7c6fc87b6bb066a3e7c78766071451602b1d131
       - name: Authenticate exact successful installer producer and transport full immutable witness

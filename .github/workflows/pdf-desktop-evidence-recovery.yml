@@ -25,7 +25,7 @@ jobs:
       GH_REPO: ${{ github.repository }}
       GROUP: ${{ matrix.group }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: f64649eee502d6a29547798e386f5572d3dd5e3c
       - name: Verify original successful run, ZIP bytes, full witness and original binder

@@ -39,7 +39,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/') || contains(github.event.head_commit.message, '[release-dry-run]') || github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # delta generation needs previous release tags
 

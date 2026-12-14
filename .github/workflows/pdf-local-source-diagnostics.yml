@@ -16,7 +16,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Read failed local build logs and immutable preferred-source metadata
         shell: bash
         run: |

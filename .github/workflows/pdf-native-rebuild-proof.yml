@@ -26,7 +26,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Download pinned original build records, not guessed Python compiler metadata
         shell: pwsh
         run: |
@@ -79,7 +79,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 100
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Export the licensed sidecar, with no application checkout inside it
         shell: pwsh
         run: |
