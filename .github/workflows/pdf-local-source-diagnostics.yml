@@ -50,7 +50,7 @@ jobs:
         run: python scripts/audit_pdf_native_rebuild.py --out reports/local-source-failure-analysis.json --emit-group 0
       - name: Diagnostic evidence group one
         run: python scripts/audit_pdf_native_rebuild.py --out reports/local-source-failure-analysis.json --emit-group 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: local-source-failure-analysis-no-binaries
           path: reports/local-source-failure-analysis.json

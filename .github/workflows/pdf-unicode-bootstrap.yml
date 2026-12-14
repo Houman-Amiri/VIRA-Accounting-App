@@ -59,7 +59,7 @@ jobs:
             }
             throw "UTF-8/Unicode preflight failed; do not start expensive source compile"
           }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: private-unicode-stock-sdk-preflight-no-dlls-not-source-proof
@@ -272,7 +272,7 @@ jobs:
             Write-Output "::notice title=Local source build diagnostic::$text"
           }
           if (Test-Path "$env:RUNNER_TEMP/local-overlay") { Copy-Item "$env:RUNNER_TEMP/local-overlay" reports/local-source/recipes -Recurse }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: private-unicode-bootstrap-build-pdf-evidence-no-dlls

@@ -93,7 +93,7 @@ jobs:
               Write-Output "::error title=Launcher setup diagnostic $($log.Name) part ${i}::$part"
             }
           }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: private-app-owned-sdk-http-no-app-db-dlls-not-source-proof

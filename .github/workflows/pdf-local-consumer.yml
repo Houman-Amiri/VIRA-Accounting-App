@@ -189,7 +189,7 @@ jobs:
             Write-Output "::notice title=Local source build diagnostic::$text"
           }
           if (Test-Path "$env:RUNNER_TEMP/local-overlay") { Copy-Item "$env:RUNNER_TEMP/local-overlay" reports/local-source/recipes -Recurse }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: private-local-source-consumer-evidence-no-dlls

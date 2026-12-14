@@ -51,7 +51,7 @@ jobs:
           out.write_text(json.dumps(result,indent=2)+'\n')
           PY
           python scripts/audit_pdf_native_rebuild.py --out reports/local-source-catalog.json --emit-group 0
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: local-preferred-source-catalog-no-binaries
           path: reports/local-source-catalog.json
@@ -171,7 +171,7 @@ jobs:
             Write-Output "::notice title=Local source build diagnostic::$text"
           }
           if (Test-Path "$env:RUNNER_TEMP/local-overlay") { Copy-Item "$env:RUNNER_TEMP/local-overlay" reports/local-source/recipes -Recurse }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: local-preferred-source-rebuild-evidence-no-dlls

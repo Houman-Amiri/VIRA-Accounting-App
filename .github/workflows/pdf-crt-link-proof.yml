@@ -111,7 +111,7 @@ jobs:
       - name: Evidence group 1
         if: success()
         run: python scripts/audit_pdf_native_rebuild.py --out reports/crt-link/probe-evidence.json --emit-group 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: static-crt-probe-logs-no-binaries

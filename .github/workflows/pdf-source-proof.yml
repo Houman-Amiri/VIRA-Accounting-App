@@ -75,7 +75,7 @@ jobs:
           }
       - name: Upload source, notices, toolchain records and synthetic PDFs only
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: private-pdf-source-evidence
           path: |
@@ -86,7 +86,7 @@ jobs:
           if-no-files-found: warn
       - name: Build failure diagnostic logs (no runtime binaries)
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: private-pdf-source-build-logs
           path: |
