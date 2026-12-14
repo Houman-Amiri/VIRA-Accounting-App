@@ -39,7 +39,7 @@
     "date-fns-jalali": "4.4.0-0",
     "decimal.js": "^10.4.3",
     "echarts": "^6.1.0",
-    "i18next": "^26.4.5",
+    "i18next": "^27.2.12",
     "lucide-react": "^0.453.0",
     "openapi-fetch": "^0.13.0",
     "papaparse": "^5.4.1",
