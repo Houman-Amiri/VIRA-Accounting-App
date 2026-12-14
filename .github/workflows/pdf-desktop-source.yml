@@ -29,7 +29,7 @@ jobs:
           & powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/phase3_controller_io_test.ps1
           if ($LASTEXITCODE -ne 0) { throw 'Desktop5.1 controller stderr/exit handling failed' }
       - uses: astral-sh/setup-uv@v5
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 9
       - uses: actions/setup-node@v4
@@ -246,7 +246,7 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 9
       - uses: actions/setup-node@v4
