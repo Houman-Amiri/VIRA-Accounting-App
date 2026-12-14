@@ -41,7 +41,7 @@
     "echarts": "^6.1.0",
     "i18next": "^26.4.5",
     "lucide-react": "^0.453.0",
-    "openapi-fetch": "^0.13.0",
+    "openapi-fetch": "^0.17.0",
     "papaparse": "^5.4.1",
     "pdfjs-dist": "4.8.69",
     "react": "^19.0.0",
