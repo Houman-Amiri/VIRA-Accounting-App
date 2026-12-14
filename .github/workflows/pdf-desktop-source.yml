@@ -21,7 +21,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Fail fast on controller stream regression before any cold native build
         shell: pwsh
         run: |
@@ -140,7 +140,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Authenticate the exact prior noticed-source producer and artifact
         shell: pwsh
         run: |

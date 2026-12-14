@@ -16,7 +16,7 @@ jobs:
     env:
       VSLANG: '1033'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Compile a separate MT probe and retain actual linker diagnostics
         shell: pwsh
         run: |
